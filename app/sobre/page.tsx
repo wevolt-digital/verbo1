@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Target, Telescope, Sparkles } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import OrbitBackground from '@/components/OrbitBackground'
 import SectionReveal from '@/components/SectionReveal'
 import CTASection from '@/components/CTASection'
@@ -10,10 +12,10 @@ export const metadata: Metadata = {
 }
 
 const chips = ['Movimento','Ação','Conexão','Inovação','Confiança','Tecnologia','Orbital','Global','Dinâmica','Confiabilidade','Modernidade','Performance']
-const values = [
-  { icon: '🎯', title: 'Missão', text: 'Democratizar o acesso à internet de qualidade em todo o território nacional, eliminando barreiras geográficas e acelerando o desenvolvimento de regiões remotas.' },
-  { icon: '🌌', title: 'Visão', text: 'Ser a principal referência em conectividade via satélite na América Latina, reconhecida pela confiabilidade, inovação e impacto positivo no desenvolvimento econômico.' },
-  { icon: '💫', title: 'Valores', text: 'Movimento, confiança, inovação e compromisso. Acreditamos que toda empresa merece conexão de qualidade, independente de onde esteja.' },
+const values: { Icon: LucideIcon; title: string; text: string }[] = [
+  { Icon: Target, title: 'Missão', text: 'Democratizar o acesso à internet de qualidade em todo o território nacional, eliminando barreiras geográficas e acelerando o desenvolvimento de regiões remotas.' },
+  { Icon: Telescope, title: 'Visão', text: 'Ser a principal referência em conectividade via satélite na América Latina, reconhecida pela confiabilidade, inovação e impacto positivo no desenvolvimento econômico.' },
+  { Icon: Sparkles, title: 'Valores', text: 'Movimento, confiança, inovação e compromisso. Acreditamos que toda empresa merece conexão de qualidade, independente de onde esteja.' },
 ]
 
 export default function SobrePage() {
@@ -73,7 +75,7 @@ export default function SobrePage() {
             {values.map((v, i) => (
               <SectionReveal key={v.title} delay={0.1 * i}>
                 <div className="bg-white/[0.03] border border-[rgba(11,181,233,0.15)] rounded-2xl p-8 transition-all duration-300 hover:border-[rgba(11,181,233,0.4)] hover:-translate-y-1">
-                  <span className="text-3xl mb-4 block">{v.icon}</span>
+                  <v.Icon size={28} strokeWidth={1.5} className="mb-4 text-[#0BB5E9]" />
                   <h3 className="font-semibold text-[#0BB5E9] mb-3">{v.title}</h3>
                   <p className="text-[#7A9BB5] text-sm leading-relaxed">{v.text}</p>
                 </div>

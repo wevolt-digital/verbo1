@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Mail, Phone, MapPin } from 'lucide-react'
 import OrbitBackground from '@/components/OrbitBackground'
 import SectionReveal from '@/components/SectionReveal'
 import ContactForm from '@/components/ContactForm'
@@ -31,12 +32,12 @@ export default function ContatoPage() {
             <h3 className="font-semibold text-lg mb-5">Contato direto</h3>
             <div className="space-y-3 mb-6">
               {[
-                { icon: '📧', label: 'E-mail', value: 'contato@verbo.com.br' },
-                { icon: '📞', label: 'Telefone', value: '+55 (11) 0000-0000' },
-                { icon: '📍', label: 'Endereço', value: 'São Paulo, SP — Brasil' },
+                { Icon: Mail,   label: 'E-mail',   value: 'contato@verbo.com.br' },
+                { Icon: Phone,  label: 'Telefone', value: '+55 (11) 0000-0000' },
+                { Icon: MapPin, label: 'Endereço', value: 'São Paulo, SP — Brasil' },
               ].map(c => (
                 <div key={c.label} className="flex items-center gap-4 bg-white/[0.03] border border-[rgba(11,181,233,0.12)] rounded-2xl p-5 transition-all duration-300 hover:border-[rgba(11,181,233,0.3)]">
-                  <div className="w-11 h-11 rounded-xl bg-[rgba(11,181,233,0.1)] flex items-center justify-center text-lg flex-shrink-0">{c.icon}</div>
+                  <div className="w-11 h-11 rounded-xl bg-[rgba(11,181,233,0.1)] flex items-center justify-center flex-shrink-0 text-[#0BB5E9]"><c.Icon size={20} strokeWidth={1.5} /></div>
                   <div><strong className="block text-sm font-semibold mb-0.5">{c.label}</strong><span className="text-[#7A9BB5] text-sm">{c.value}</span></div>
                 </div>
               ))}

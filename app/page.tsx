@@ -4,15 +4,16 @@ import OrbitBackground from '@/components/OrbitBackground'
 import SectionReveal from '@/components/SectionReveal'
 import AnimatedStats from '@/components/AnimatedStats'
 import CTASection from '@/components/CTASection'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Wheat, Truck, Landmark, Settings, CalendarDays, Briefcase, Globe, Zap, Wrench, Target, Radio, Satellite, Signal } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
-const sectors = [
-  { icon: '🌾', title: 'Agronegócio', desc: 'Conectividade para fazendas, monitoramento remoto de culturas e gestão rural inteligente.' },
-  { icon: '🚛', title: 'Logística', desc: 'Rastreamento em tempo real e comunicação contínua para frotas em rotas remotas.' },
-  { icon: '🏛️', title: 'Governo', desc: 'Conectividade para municípios, escolas e postos de saúde em regiões de difícil acesso.' },
-  { icon: '⚙️', title: 'Operações Remotas', desc: 'Plataformas offshore, mineração e canteiros com conectividade garantida.' },
-  { icon: '🎪', title: 'Eventos', desc: 'Banda larga temporária para grandes eventos em locais sem infraestrutura fixa.' },
-  { icon: '💼', title: 'Empresas', desc: 'Backup e conectividade principal para empresas que não podem arriscar indisponibilidade.' },
+const sectors: { Icon: LucideIcon; title: string; desc: string }[] = [
+  { Icon: Wheat,        title: 'Agronegócio',      desc: 'Conectividade para fazendas, monitoramento remoto de culturas e gestão rural inteligente.' },
+  { Icon: Truck,        title: 'Logística',         desc: 'Rastreamento em tempo real e comunicação contínua para frotas em rotas remotas.' },
+  { Icon: Landmark,     title: 'Governo',           desc: 'Conectividade para municípios, escolas e postos de saúde em regiões de difícil acesso.' },
+  { Icon: Settings,     title: 'Operações Remotas', desc: 'Plataformas offshore, mineração e canteiros com conectividade garantida.' },
+  { Icon: CalendarDays, title: 'Eventos',           desc: 'Banda larga temporária para grandes eventos em locais sem infraestrutura fixa.' },
+  { Icon: Briefcase,    title: 'Empresas',          desc: 'Backup e conectividade principal para empresas que não podem arriscar indisponibilidade.' },
 ]
 
 const benefits = [
@@ -22,11 +23,11 @@ const benefits = [
   { title: 'Monitoramento remoto em tempo real', desc: 'Dashboard com métricas de rede, alertas e gestão centralizada' },
 ]
 
-const diffs = [
-  { icon: '🌐', title: 'Cobertura Remota', desc: 'Chegamos onde a fibra não chega e o 4G não alcança. Do Pantanal à Amazônia.' },
-  { icon: '⚡', title: 'Alta Disponibilidade', desc: '99.9% de uptime com SLA garantido em contrato. Redundância orbital automática.' },
-  { icon: '🔧', title: 'Instalação Rápida', desc: 'Setup completo em poucas horas com nossa equipe técnica especializada.' },
-  { icon: '🎯', title: 'Suporte 24/7', desc: 'Equipe técnica sempre disponível com monitoramento proativo da sua conexão.' },
+const diffs: { Icon: LucideIcon; title: string; desc: string }[] = [
+  { Icon: Globe,  title: 'Cobertura Remota',    desc: 'Chegamos onde a fibra não chega e o 4G não alcança. Do Pantanal à Amazônia.' },
+  { Icon: Zap,    title: 'Alta Disponibilidade', desc: '99.9% de uptime com SLA garantido em contrato. Redundância orbital automática.' },
+  { Icon: Wrench, title: 'Instalação Rápida',    desc: 'Setup completo em poucas horas com nossa equipe técnica especializada.' },
+  { Icon: Target, title: 'Suporte 24/7',         desc: 'Equipe técnica sempre disponível com monitoramento proativo da sua conexão.' },
 ]
 
 export default function HomePage() {
@@ -118,15 +119,15 @@ export default function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 relative">
             <div className="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-px" style={{ background: 'linear-gradient(90deg,#1A418C,#0BB5E9,#1A418C)' }} />
             {[
-              { icon: '📡', title: 'Transmissão', desc: 'Sinal parte dos servidores terrestres com alta velocidade e baixa latência' },
-              { icon: '🛰️', title: 'Órbita', desc: 'Satélite LEO recebe e retransmite o sinal em tempo real de baixa altitude' },
-              { icon: '📶', title: 'Recepção', desc: 'Antena compacta capta o sinal com precisão, mesmo em áreas remotas' },
-              { icon: '⚡', title: 'Conexão', desc: 'Internet de alta qualidade disponível instantaneamente para sua operação' },
+              { Icon: Radio,     title: 'Transmissão', desc: 'Sinal parte dos servidores terrestres com alta velocidade e baixa latência' },
+              { Icon: Satellite, title: 'Órbita',       desc: 'Satélite LEO recebe e retransmite o sinal em tempo real de baixa altitude' },
+              { Icon: Signal,    title: 'Recepção',     desc: 'Antena compacta capta o sinal com precisão, mesmo em áreas remotas' },
+              { Icon: Zap,       title: 'Conexão',      desc: 'Internet de alta qualidade disponível instantaneamente para sua operação' },
             ].map((step, i) => (
               <SectionReveal key={step.title} delay={0.1 * (i + 1)}>
                 <div className="relative z-10 text-center px-2">
                   <div className="w-16 h-16 rounded-full border border-[#0BB5E9] flex items-center justify-center text-2xl mx-auto mb-5 animate-step-pulse" style={{ background: 'linear-gradient(135deg,#1A418C,rgba(11,181,233,0.3))', boxShadow: '0 0 20px rgba(11,181,233,0.2)', animationDelay: `${i * 0.75}s` }}>
-                    {step.icon}
+                    <step.Icon size={22} strokeWidth={1.5} />
                   </div>
                   <h3 className="font-semibold mb-2">{step.title}</h3>
                   <p className="text-[#7A9BB5] text-sm leading-relaxed">{step.desc}</p>
@@ -146,7 +147,7 @@ export default function HomePage() {
             {sectors.map((s, i) => (
               <SectionReveal key={s.title} delay={0.07 * i}>
                 <div className="bg-white/[0.03] border border-[rgba(11,181,233,0.15)] rounded-2xl p-7 cursor-default transition-all duration-300 hover:bg-[rgba(11,181,233,0.06)] hover:border-[rgba(11,181,233,0.45)] hover:-translate-y-1.5 hover:shadow-[0_0_30px_rgba(11,181,233,0.12)]">
-                  <span className="text-3xl mb-4 block">{s.icon}</span>
+                  <s.Icon size={28} strokeWidth={1.5} className="mb-4 text-[#0BB5E9]" />
                   <h3 className="font-semibold mb-2">{s.title}</h3>
                   <p className="text-[#7A9BB5] text-sm leading-relaxed">{s.desc}</p>
                 </div>
@@ -200,7 +201,7 @@ export default function HomePage() {
               <SectionReveal key={d.title} delay={0.1 * i}>
                 <div className="relative overflow-hidden bg-white/[0.03] border border-[rgba(11,181,233,0.15)] rounded-2xl p-8 transition-all duration-300 hover:border-[rgba(11,181,233,0.35)] hover:-translate-y-1 group">
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: 'radial-gradient(circle at 0% 0%,rgba(11,181,233,0.08),transparent 60%)' }} />
-                  <span className="text-3xl mb-4 block">{d.icon}</span>
+                  <d.Icon size={28} strokeWidth={1.5} className="mb-4 text-[#0BB5E9]" />
                   <h3 className="font-semibold mb-2">{d.title}</h3>
                   <p className="text-[#7A9BB5] text-sm leading-relaxed">{d.desc}</p>
                 </div>
