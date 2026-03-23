@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import OrbitBackground from '../components/OrbitBackground'
-import SectionReveal from '../components/SectionReveal'
-import ContactForm from '../components/ContactForm'
+import OrbitBackground from '@/components/OrbitBackground'
+import SectionReveal from '@/components/SectionReveal'
+import ContactForm from '@/components/ContactForm'
 
 export const metadata: Metadata = {
   title: 'Contato',

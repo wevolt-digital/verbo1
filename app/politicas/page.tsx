@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import OrbitBackground from '../components/OrbitBackground'
-import SectionReveal from '../components/SectionReveal'
+import OrbitBackground from '@/components/OrbitBackground'
+import SectionReveal from '@/components/SectionReveal'
 
 export const metadata: Metadata = {
   title: 'Políticas',

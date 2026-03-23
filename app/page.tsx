@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import OrbitBackground from './components/OrbitBackground'
-import SectionReveal from './components/SectionReveal'
-import AnimatedStats from './components/AnimatedStats'
-import CTASection from './components/CTASection'
+import OrbitBackground from '@/components/OrbitBackground'
+import SectionReveal from '@/components/SectionReveal'
+import AnimatedStats from '@/components/AnimatedStats'
+import CTASection from '@/components/CTASection'
 import { ArrowRight } from 'lucide-react'
 
 const sectors = [
